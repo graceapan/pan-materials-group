@@ -1,3 +1,15 @@
+// Finder opens files directly, so local previews need explicit filenames.
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[href$="/"]')) {
+    if (link.protocol === 'file:') link.href += 'index.html';
+  }
+} else if (location.pathname.endsWith('/index.html')) {
+  // Clean up old bookmarks without reloading or losing a query or fragment.
+  const url = new URL(location.href);
+  url.pathname = url.pathname.slice(0, -'index.html'.length);
+  history.replaceState(history.state, '', url);
+}
+
 // The links stay visible on small screens if JavaScript is unavailable.
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
