@@ -18,6 +18,7 @@
 }
 /* Center the title in the open space above the transition metals. */
 #cg-title {
+  color: var(--link-blue);
   grid-column: 3 / 13;
   grid-row: 1 / 4;
   align-self: center;
