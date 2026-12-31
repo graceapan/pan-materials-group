@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bragg angle calculator</title>
+  <link rel="icon" type="image/png" href="../assets/pan-favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    body { background: #f5f5f5; padding: 1.2rem; }
+    h1 { font-size: 1.65rem; margin-bottom: .45rem; }
+    p { color: #222; }
+    label { display: block; font-weight: 600; margin-top: .85rem; }
+    input { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--link-blue); }
+    output { display: block; font-size: 1.15rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Bragg angle calculator</h1>
+  <p>First-order diffraction at a fixed x-ray wavelength of 1.5406 Å. Adjust the plane spacing to see where the peak appears.</p>
+  <label for="spacing">Plane spacing <i>d</i> (Å)</label>
+  <input type="range" min="1" max="5" value="2" step=".01" id="spacing">
+  <output id="result" for="spacing">d = 2.00 Å · 2θ = 45.31°</output>
+  <noscript>Enable JavaScript to adjust the calculation.</noscript>
+  <script>
+    const spacing = document.querySelector('#spacing');
+    const result = document.querySelector('#result');
+    function updateAngle() {
+      const d = spacing.valueAsNumber;
+      const twoTheta = 2 * Math.asin(1.5406 / (2 * d)) * 180 / Math.PI;
+      result.textContent = 'd = ' + d.toFixed(2) + ' Å · 2θ = ' + twoTheta.toFixed(2) + '°';
+      spacing.setAttribute('aria-valuetext', d.toFixed(2) + ' angstroms');
+    }
+    spacing.addEventListener('input', updateAngle);
+    updateAngle();
+  </script>
+</body>
+</html>

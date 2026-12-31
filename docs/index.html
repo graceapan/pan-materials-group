@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pan Materials Group | University of Michigan</title>
+  <meta name="description" content="The Pan Materials Group studies the synthesis and properties of quantum and functional thin films at the University of Michigan.">
+  <link rel="icon" type="image/png" sizes="450x450" href="assets/pan-favicon.png">
+  <link rel="apple-touch-icon" href="assets/pan-favicon.png">
+  <link rel="stylesheet" href="assets/site.css?v=stem5">
+  <link rel="stylesheet" href="applets/crystals/viewer.css?v=11">
+  <script src="assets/site.js" defer></script>
+  <script src="applets/crystals/elements.js" defer></script>
+  <script src="applets/crystals/catalog.js?v=3" defer></script>
+  <script src="applets/crystals/geometry.js?v=3" defer></script>
+  <script src="applets/crystals/view.js?v=2" defer></script>
+  <script src="applets/crystals/supplemental.js?v=1" defer></script>
+  <script src="applets/crystals/oqmd.js?v=1" defer></script>
+  <script src="applets/crystals/generator.js?v=7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="site-title" href="index.html">
+<img src="assets/pan-favicon.png" width="32" height="32" alt="">Pan Materials Group</a>
+    <button class="menu-toggle" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="research/index.html">Research</a>
+      <a href="team/index.html">Team</a>
+      <a href="publications/index.html">Publications</a>
+      <a href="news/index.html">News</a>
+      <a href="contact/index.html">Contact</a>
+    </nav>
+  </header>
+  <main id="main" class="home">
+<div class="home-banner">
+<h1>Pan Materials Group</h1>
+<p><em>Design and discovery of quantum and functional materials</em></p>
+</div>
+<section class="crystal-generator" id="crystal-generator" aria-labelledby="cg-title" hidden>
+  <div class="cg-layout">
+    <div class="cg-picker">
+      <div id="cg-periodic" role="group" aria-label="Periodic table">
+        <h2 id="cg-title">random crystal generator</h2>
+      </div>
+      <div class="cg-actions">
+        <button id="cg-generate" type="button">I'm Feeling Lucky</button>
+        <button id="cg-clear" type="button">Clear</button>
+        <label class="cg-only"><input type="checkbox" id="cg-only"> only selected elements</label>
+        <span role="status"><a id="cg-count" href="applets/crystals/crystal-data.txt" title="Crystal data sources and credits" target="_blank" rel="noopener"></a></span>
+      </div>
+    </div>
+    <div class="cg-view">
+      <div class="cg-topline">
+        <a id="cg-formula" target="_blank" rel="noopener" title="View source structure"></a>
+        <div class="cg-camera" aria-label="View controls">
+          <button id="cg-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+          <button id="cg-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+          <button id="cg-reset" type="button" aria-label="Reset view" title="Reset view">Reset view</button>
+        </div>
+      </div>
+      <div class="cg-stage">
+        <p id="cg-empty" hidden>No matching structure in this collection. Remove an element or clear the table.</p>
+        <canvas id="cg-canvas" tabindex="0" aria-describedby="cg-help"></canvas>
+      </div>
+      <span class="cg-sr" id="cg-help">Use arrow keys to rotate, plus and minus to zoom, or Home to reset.</span>
+      <div class="cg-options">
+        <label><input type="checkbox" id="cg-bonds" checked> Bonds</label>
+        <label><input type="checkbox" id="cg-poly"> Polyhedra</label>
+      </div>
+      <fieldset id="cg-types" hidden><legend>Coordination polyhedra</legend><div></div></fieldset>
+      <span role="status" id="cg-announcement" class="cg-sr"></span>
+    </div>
+  </div>
+</section>
+<div class="home-copy">
+<p class="">We are an interdisciplinary materials synthesis and characterization group at the University of Michigan in the Department of Materials Science and Engineering.  We are interested in how we can build a material from the atom-up, and how such precise synthetic control can be used to design and discover the next generation of quantum, energy, and functional materials.</p>
+<p class="">Our group develops advanced techniques for thin film materials synthesis, bringing together materials scientists, engineers, physicists, and chemists in accelerating materials discovery and optimization.  We also leverage contemporary experimental techniques and theoretical collaborations to predict, interrogate, and refine materials properties.</p>
+<p class="">Please don’t hesitate to <a href="contact/index.html">get in touch</a>!  </p>
+</div>
+  </main>
+</body>
+</html>
