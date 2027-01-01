@@ -86,6 +86,17 @@ h3 { font-size: clamp(1.14rem, 1rem + .55vw, 1.46rem); }
   overflow-wrap: break-word;
 }
 .research { --column: 49rem; }
+.research-figures {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 1.75rem;
+  scroll-margin-top: 3rem;
+}
+.research-figures figure { margin: 0; text-align: center; }
+.research-figures img { display: block; width: 100%; height: auto; }
+.research-figures figcaption { font: bold 1em Arial, sans-serif; color: #00274c; }
 .publications { --column: 62rem; }
 .pub-heading { margin: 1.1em 0 .3em; }
 .pub-heading:first-child { margin-top: 0; }
