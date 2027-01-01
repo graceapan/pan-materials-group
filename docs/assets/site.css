@@ -94,9 +94,28 @@ h3 { font-size: clamp(1.14rem, 1rem + .55vw, 1.46rem); }
   margin: 1.25rem 0 1.75rem;
   scroll-margin-top: 3rem;
 }
-.research-figures figure { margin: 0; text-align: center; }
-.research-figures img { display: block; width: 100%; height: auto; }
+.research-figures figure { position: relative; min-width: 0; margin: 0; text-align: center; }
+.research-figures video { display: block; width: 100%; max-width: 382px; height: auto; margin: auto; }
 .research-figures figcaption { font: bold 1em Arial, sans-serif; color: #00274c; }
+.research-figures button {
+  border: 0;
+  background: transparent;
+  padding: .2rem 0;
+  cursor: pointer;
+}
+.research-figures button::after { content: ""; position: absolute; inset: 0; }
+.research-figures button::before {
+  content: "";
+  display: inline-block;
+  width: .55em;
+  height: .65em;
+  margin-right: .4em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.research-figures button.playing::before {
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+}
 .publications { --column: 62rem; }
 .pub-heading { margin: 1.1em 0 .3em; }
 .pub-heading:first-child { margin-top: 0; }
