@@ -1,5 +1,9 @@
-/* The generator shares the homepage typography and the site's link blue. */
-.home { background: #fff; }
+/* Only the controls use the site theme. The crystal renderer keeps its own palette. */
+[data-theme="dark"] .crystal-generator {
+  --control-text: var(--text);
+  --secondary: #ccc;
+  --muted: #aaa;
+}
 .home-banner { min-height: auto; }
 .home-banner p { margin-top: .65rem; }
 .crystal-generator {
@@ -18,7 +22,7 @@
 }
 /* Center the title in the open space above the transition metals. */
 #cg-title {
-  color: var(--link-blue);
+  color: var(--accent);
   grid-column: 3 / 13;
   grid-row: 1 / 4;
   align-self: center;
@@ -26,32 +30,32 @@
   font-size: min(4.3cqi, 1.6rem);
 }
 .crystal-generator button {
-  background: white; color: #151515; border: 1px solid #9a9a9a; border-radius: 2px;
+  background: var(--surface); color: var(--control-text, #151515); border: 1px solid #9a9a9a; border-radius: 2px;
   cursor: pointer; font-family: inherit; touch-action: manipulation;
 }
 #cg-periodic button {
   display: grid; place-content: center; position: relative; padding: 0;
-  height: clamp(1.5rem, 2.4vw, 2rem); line-height: 1; color: #111;
+  height: clamp(1.5rem, 2.4vw, 2rem); line-height: 1; color: var(--control-text, #111);
   border: 1px solid #8c8c8c; border-radius: 0;
   font-size: clamp(.75rem, 1vw, .93rem); font-weight: 500;
 }
-#cg-periodic button.cg-muted { color: #737373; }
-#cg-periodic button[aria-pressed=true] { background: var(--link-blue); color: white; border-color: var(--link-blue); }
-#cg-periodic .cg-range { display: grid; place-items: center; color: #555; font-size: .62rem; }
+#cg-periodic button.cg-muted { color: var(--muted, #737373); }
+#cg-periodic button[aria-pressed=true] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+#cg-periodic .cg-range { display: grid; place-items: center; color: var(--secondary, #555); font-size: .62rem; }
 #cg-periodic .cg-spacer { height: .3rem; }
 .crystal-generator :focus-visible { outline-offset: -2px; outline-width: 2px; }
-#cg-periodic button[aria-pressed=true]:focus-visible { outline-color: white; }
+#cg-periodic button[aria-pressed=true]:focus-visible { outline-color: var(--surface); }
 .cg-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; margin-top: 1rem; }
 .cg-actions button { padding: .35rem .8rem; min-height: 2.25rem; font-size: .95rem; }
-.cg-actions #cg-generate { border-color: var(--link-blue); color: var(--link-blue); }
+.cg-actions #cg-generate { border-color: var(--accent); color: var(--accent); }
 .cg-actions #cg-clear { border-color: transparent; text-decoration: underline; text-underline-offset: .2em; }
 .cg-actions button:disabled { opacity: .48; cursor: default; }
-#cg-count { color: #555; font-size: .86rem; text-decoration: none; }
+#cg-count { color: var(--secondary, #555); font-size: .86rem; text-decoration: none; }
 #cg-count:hover, #cg-count:focus-visible { text-decoration: underline; }
-#cg-periodic button[aria-disabled=true] { cursor: default; color: #777; }
+#cg-periodic button[aria-disabled=true] { cursor: default; color: var(--muted, #777); }
 .cg-options { margin-top: .6rem; }
 .cg-topline { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
-#cg-formula { color: var(--link-blue); font-size: 1.3rem; line-height: 1.2; text-decoration: none; white-space: normal; overflow-wrap: anywhere; }
+#cg-formula { color: var(--accent); font-size: 1.3rem; line-height: 1.2; text-decoration: none; white-space: normal; overflow-wrap: anywhere; }
 .cg-stage { position: relative; margin-top: .35rem; }
 #cg-canvas { width: 100%; height: clamp(16rem, 26vw, 23rem); display: block; touch-action: none; cursor: grab; }
 #cg-canvas:active { cursor: grabbing; }
@@ -61,13 +65,13 @@
 .cg-options, #cg-types > div { display: flex; gap: .5rem 1.2rem; flex-wrap: wrap; }
 .cg-only { font-size: .9rem; }
 .cg-only, .cg-options label, #cg-types label { display: inline-flex; align-items: center; gap: .35rem; min-height: 1.7rem; cursor: pointer; }
-.crystal-generator input { accent-color: var(--link-blue); width: 1rem; height: 1rem; margin: 0; }
+.crystal-generator input { accent-color: var(--accent); width: 1rem; height: 1rem; margin: 0; }
 #cg-types { margin: .45rem 0 0; padding: 0; border: 0; min-width: 0; font-size: .9rem; }
-#cg-types legend { padding: 0; margin-bottom: .15rem; color: #555; }
+#cg-types legend { padding: 0; margin-bottom: .15rem; color: var(--secondary, #555); }
 .cg-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .home-copy { margin-top: clamp(2rem, 4vw, 4rem); }
 @media (hover: hover) {
-  .crystal-generator button:enabled:not([aria-disabled=true]):hover { border-color: var(--link-blue); box-shadow: inset 0 0 0 1px var(--link-blue); }
+  .crystal-generator button:enabled:not([aria-disabled=true]):hover { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 }
 @media (max-width: 900px) {
   .cg-layout { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -85,4 +89,4 @@
   .cg-only, .cg-options label, #cg-types label { min-height: 2rem; }
   .cg-actions [role="status"] { flex-basis: 100%; }
 }
-#cg-empty { min-height: 12rem; padding: 3rem 1rem; color: #555; font-size: 1rem; text-align: center; }
+#cg-empty { min-height: 12rem; padding: 3rem 1rem; color: var(--secondary, #555); font-size: 1rem; text-align: center; }
